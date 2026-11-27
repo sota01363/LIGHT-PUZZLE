@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIGHT PUZZLE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <h1>💡 LIGHT PUZZLE</h1>
+
+  <div id="startScreen">
+    <h2>難易度を選んでね！</h2>
+
+    <select id="difficulty">
+      <option value="5,20">Easy（5個）</option>
+      <option value="10,30">Normal（10個）</option>
+      <option value="20,50">Hard（20個）</option>
+    </select>
+
+    <br><br>
+
+    <button id="startButton">ゲームスタート！</button>
+  </div>
+
+  <div id="gameScreen" class="hidden">
+
+    <h2 id="level"></h2>
+
+    <p id="message">すべてのライトをONにしよう！</p>
+
+    <div id="lights"></div>
+
+    <h3>ボタンを押してライトを操作！</h3>
+
+    <div id="buttons"></div>
+
+    <button onclick="location.reload()">
+      タイトルに戻る
+    </button>
+
+  </div>
+
+</body>
+</html>
