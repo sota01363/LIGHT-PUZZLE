@@ -42,7 +42,7 @@ function startGame() {
 const difficultyIcons = {
   5: "🐤",
   10: "🥔",
-  20: "👹"
+  15: "👹"
 };
 
 // ライトを作る
@@ -68,6 +68,7 @@ function createLights() {
 }
 
 // ボタンを作る
+
 function createButtons() {
 
   const area = document.getElementById("buttons");
@@ -83,23 +84,28 @@ function createButtons() {
     button.className = "gameButton";
     button.innerText = i + 1;
 
-    // ボタンの効果範囲
-    const targets = [
-      i,
-      (i + 1) % lightCount,
-      (i + 3) % lightCount
-    ];
+    // ランダムに3つのライトを選ぶ
+    const targets = [];
+
+    while (targets.length < 3) {
+      const random = Math.floor(
+        Math.random() * lightCount
+      );
+
+      if (!targets.includes(random)) {
+        targets.push(random);
+      }
+    }
 
     effects.push(targets);
 
-    // カーソルを合わせたとき
+    // カーソルを合わせると効果範囲を表示
     button.addEventListener("mouseenter", () => {
       targets.forEach(index => {
         lights[index].classList.add("highlight");
       });
     });
 
-    // カーソルが離れたとき
     button.addEventListener("mouseleave", () => {
       targets.forEach(index => {
         lights[index].classList.remove("highlight");
@@ -118,11 +124,37 @@ function createButtons() {
 // ランダムな初期配置
 function scrambleLights() {
 
+  // 最初はすべてON
   lights.forEach(light => {
     light.classList.add("on");
   });
 
-  for (let i = 0; i < lightCount + 5; i++) {
+  // ランダムな操作を実行
+  const moves = Math.floor(
+    Math.random() * (lightCount + 5)
+  ) + 1;
+
+  for (let i = 0; i < moves; i++) {
+
+    const random = Math.floor(
+      Math.random() * lightCount
+    );
+
+    effects[random].forEach(index => {
+      lights[index].classList.toggle("on");
+    });
+  }
+
+  // 全部ONになってしまった場合はやり直す
+  const onCount = lights.filter(light =>
+    light.classList.contains("on")
+  ).length;
+
+  if (onCount === lightCount) {
+
+    lights.forEach(light => {
+      light.classList.add("on");
+    });
 
     const random = Math.floor(
       Math.random() * lightCount
