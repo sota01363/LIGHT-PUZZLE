@@ -83,18 +83,35 @@ function createButtons() {
     button.className = "gameButton";
     button.innerText = i + 1;
 
+    // ボタンの効果範囲
+    const targets = [
+      i,
+      (i + 1) % lightCount,
+      (i + 3) % lightCount
+    ];
+
+    effects.push(targets);
+
+    // カーソルを合わせたとき
+    button.addEventListener("mouseenter", () => {
+      targets.forEach(index => {
+        lights[index].classList.add("highlight");
+      });
+    });
+
+    // カーソルが離れたとき
+    button.addEventListener("mouseleave", () => {
+      targets.forEach(index => {
+        lights[index].classList.remove("highlight");
+      });
+    });
+
     button.addEventListener("click", () => {
       pressButton(i);
     });
 
     area.appendChild(button);
     buttons.push(button);
-
-    effects.push([
-      i,
-      (i + 1) % lightCount,
-      (i + 3) % lightCount
-    ]);
   }
 }
 
